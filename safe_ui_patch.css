@@ -1,0 +1,106 @@
+/* Safe UI patch layered فوق النسخة المستقرة */
+:root{
+  --safe-desktop-gap:18px;
+}
+html,body{height:100%}
+body{
+  overflow:auto !important;
+}
+/* إخفاء العناصر المطلوبة بدون لمس منطق التطبيق */
+#btn-equity,#btn-lesson-log,#btn-hypothesis,#btn-biography,#btn-parent-report,
+#tab-equity,#tab-lesson-log,#tab-hypothesis,#tab-biography,#tab-parent-report,
+[data-tab="equity"],[data-tab="lesson-log"],[data-tab="hypothesis"],[data-tab="biography"],[data-tab="parent-report"]{
+  display:none !important;
+}
+/* تحسين عرض الحاسوب */
+@media (min-width: 1100px){
+  .main-content,.content,.tab-container,.app-main{
+    max-width:none !important;
+  }
+  .tab-content,.tab-pane,[id^="tab-"]{
+    max-width:none !important;
+  }
+  .dashboard-grid,.grid,.cards-grid,.analysis-grid{
+    gap:var(--safe-desktop-gap) !important;
+  }
+  .card,.panel,.widget,.stats-card{
+    min-height:unset !important;
+  }
+}
+/* تحسين الهاتف */
+@media (max-width: 900px){
+  .app-header,.header,.topbar{padding:10px !important}
+  .tab-container,.main-content,.content{padding:10px !important}
+  .card,.panel{border-radius:14px !important}
+  .table-wrap,table{font-size:12px !important}
+  .btn{min-height:42px}
+}
+/* التقارير والطباعة */
+@media print {
+  body{overflow:visible !important;background:#fff !important}
+  .sidebar,.app-header,.topbar,.no-print,.safe-wheel-fs-btn,.safe-wheel-exit,
+  button,.btn:not(.print-allow),.mobile-overlay,.nav-item{display:none !important}
+  .tab-content,[id^="tab-"]{display:block !important;visibility:visible !important;opacity:1 !important}
+  .card,.panel,.report-card,.report-sheet{break-inside:avoid !important;page-break-inside:avoid !important;box-shadow:none !important;border:1px solid #ddd !important}
+  table{width:100% !important;border-collapse:collapse !important}
+  th,td{border:1px solid #999 !important}
+  canvas{max-width:100% !important;height:auto !important}
+}
+/* ملء شاشة العجلة */
+.safe-wheel-fullscreen{
+  position:fixed !important;
+  inset:0 !important;
+  width:100vw !important;
+  height:100vh !important;
+  z-index:999999 !important;
+  background:linear-gradient(180deg,#0b1020,#131a31) !important;
+  margin:0 !important;
+  border-radius:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  overflow:auto !important;
+  padding:24px !important;
+}
+.safe-wheel-fullscreen .card-body,
+.safe-wheel-fullscreen .wheel-body,
+.safe-wheel-fullscreen .wheel-wrap{
+  width:100% !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
+.safe-wheel-fullscreen #wheelCanvas{
+  width:min(78vh,78vw) !important;
+  height:min(78vh,78vw) !important;
+  max-width:900px !important;
+  max-height:900px !important;
+}
+.safe-wheel-fs-btn,.safe-wheel-exit{
+  min-height:42px;
+}
+.safe-wheel-exit{
+  position:fixed !important;
+  top:14px !important;
+  left:14px !important;
+  z-index:1000000 !important;
+  display:none;
+}
+.safe-wheel-fullscreen .safe-wheel-exit{display:inline-flex !important}
+/* ملخصات التحليل */
+.safe-analysis-summary{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:12px;
+  margin-bottom:16px;
+}
+.safe-summary-card{
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:14px;
+  padding:12px;
+  box-shadow:0 4px 18px rgba(0,0,0,.05);
+}
+.safe-summary-card .k{font-size:12px;color:#64748b;font-weight:700}
+.safe-summary-card .v{font-size:22px;color:#0f172a;font-weight:900;margin-top:6px}
